@@ -1,0 +1,1032 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Research near a knowledge ceiling in a Ramsey model with rival research capital}}
+
+\title{Research near a knowledge ceiling\\ in a Ramsey model with rival research capital}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A planner owns capital and knowledge. Capital produces goods or, if moved to a laboratory, new
+knowledge. Knowledge can be raised only up to a ceiling a little above its inherited level. Is it worth
+paying for the last ideas? The value of a small
+ceiling increment, per unit of knowledge, equals the largest discounted surplus of buying one unit of
+knowledge at some date along the path without research: the value of the extra output from that date on
+minus the output lost by moving capital into the laboratory. The surplus at a date has the sign of a
+benefit-cost index that depends only on the capital stock at that date. The index is strictly increasing in
+capital, which gives a unique cutoff stock. Near the ceiling, research has positive value if and only if
+the path without research ever passes the cutoff, and near-optimal plans buy their knowledge when it does.
+Economies that stay below the cutoff do not research; economies above it research at once; poor
+economies whose steady state lies above the cutoff postpone research until their capital has grown. When
+the steady state sits at the cutoff, research capacity decides. The results
+are local in the size of the ceiling and are illustrated with constructed examples.
+\end{abstract}
+
+\noindent\textbf{Keywords:} optimal growth; research and development; knowledge ceiling; rival inputs;
+Ramsey model; finite-time singularity.
+
+\noindent\textbf{JEL codes:} O41, O31, C61, E21.
+
+\section{Introduction}\label{sec:intro}
+
+Recent work on artificial intelligence and growth asks whether knowledge, or output, could grow without
+bound in finite time. Aghion, Jones and Jones \cite{ajj} show that when ideas are produced with
+accumulable inputs and returns are strong enough, an idea production function can produce a singularity, and
+Nordhaus \cite{nordhaus} looks for signs of one in the data. Davidson \cite{davidson}, Trammell and Korinek
+\cite{tk} and Jones and Tonetti \cite{jt} study when automation of research can make growth explode or what
+slows it. Much of this work studies the technology under given rules for allocating inputs between goods
+and research; Fern\'andez-Villaverde \cite{fv} shows that whether saving is chosen optimally or held fixed changes
+the size of an automation boom by a large factor. A planner who chooses both saving and research faces a
+basic question that the fixed-share models do not pose: is each additional piece of knowledge worth the goods
+that the research costs?
+
+This paper studies that question in its sharpest form. A planner owns a capital stock $K$ and a level of
+knowledge $A$. Goods are produced as $Y=A^\zeta (K-R)^\alpha$, where $R$ is the part of the capital stock
+used in a laboratory. The laboratory produces knowledge at rate $\dot A=F(A,R)$. Research is therefore
+\emph{rival}: a unit of capital in the laboratory is a unit of capital not producing goods. The technology
+can generate finite-time growth explosions (Proposition~\ref{prop:escape} gives a feasible plan on which
+knowledge becomes infinite at a finite date), but we ask a local question. Suppose knowledge can be raised
+only up to a ceiling $H=a+h$ slightly above its inherited level $a$; the planner may also choose not to
+research at all and keep saving forever at knowledge $a$. For which inherited capital stocks is it optimal
+to pay for the last ideas, and when are they bought?
+
+The answer has three parts.
+
+\emph{The value of a small ceiling.} Let $V_h$ be the value of the problem with ceiling $a+h$ and $V_o$ the
+value of the ordinary Ramsey problem at fixed knowledge $a$. Theorem~\ref{thm:value} shows
+\[
+ \lim_{h\downarrow0}\frac{V_h-V_o}{h}=\max\Bigl\{0,\ \sup_{t\ge0}M(t)\Bigr\},
+\]
+where $M(t)$ is the discounted surplus of buying one unit of knowledge at date $t$ along the ordinary path:
+the value, in utility, of the extra output that the unit produces from $t$ on, minus the value of the output
+lost at $t$ because $1/B(a)$ units of capital are moved into the laboratory, $B(a)$ being the marginal
+productivity of research at zero research. The formula holds for every admissible plan, including plans
+that research in short bursts; it rests on a supporting-price inequality that bounds the gain from any plan,
+not on first-order conditions of a candidate optimum. When the limit is positive, every plan whose
+shortfall from the optimum is small relative to $h$ uses almost all of the available knowledge and buys it
+on dates close to those that maximize $M$ (Corollary~\ref{cor:near}).
+
+\emph{A unique cutoff stock.} The sign of $M(t)$ is the sign of $\Gamma(k(t))-1$, where $k(t)$ is the
+capital stock on the ordinary path and $\Gamma(K)$ is the ratio of benefit to cost of buying knowledge
+immediately from capital $K$. The index $\Gamma$ is strictly increasing, rises from $0$ to infinity, and
+equals $B(a)\zeta a^{\zeta-1}k_*^\alpha/(\rho(\rho+\delta))$ at the ordinary steady state $k_*$. Hence there is
+a unique cutoff stock $K_c$ with $\Gamma(K_c)=1$ (Lemma~\ref{lem:gamma}). Theorem~\ref{thm:cutoff} gives
+the classification. If the ordinary path ever has capital above $K_c$, research has positive value. If it
+never does and the steady state is not exactly at the cutoff, then for all sufficiently small ceilings the
+ordinary plan is the unique optimum: every plan that researches is strictly worse. For the boundary stock
+$K_0=K_c$ this needs the research technology to be strictly concave at the origin.
+
+\emph{The timing of research.} Knowledge is bought only on dates at which ordinary capital exceeds the
+cutoff (Proposition~\ref{prop:timing}). Two cases are then possible. If the cutoff lies above the steady
+state, research happens only from inherited stocks above the cutoff, and then it happens at once. If the cutoff lies below the steady state, every economy researches eventually, but an
+economy that starts below the cutoff waits until its capital has grown past it; along the ordinary path the
+purchase date is set by a capital level, not by the calendar, so economies that start poorer buy the same
+knowledge later at the same capital stock. When the steady state sits exactly at the cutoff the first-order
+test is silent; Proposition~\ref{prop:capacity} shows that a bound on research capacity then makes the
+ordinary plan optimal from every stock at or below the steady state for all ceilings in an explicit range.
+
+The mechanism is simple once stated. Because research uses capital, its cost at date $t$ is the marginal
+product of capital $\lambda(t)$ times the capital needed, while its benefit is the value of the output it
+adds later. A poor economy has a high marginal product of capital and a low level of output to scale up, so
+it does not research; a rich economy has the reverse. The contribution of the paper is to make this
+comparison exact for a planner who chooses both saving and research, without restricting the class of
+research schedules, and to show that a single number, the cutoff stock, organizes the answer.
+
+We do not settle whether the optimal plan without a ceiling reaches infinite knowledge in finite time. In
+that problem the objective after a singularity has to be specified, for example how utility is counted
+after the date at which knowledge becomes infinite, and the answer depends on that choice
+(Section~\ref{sec:discussion}). The ceiling problem avoids this: the household lives forever, and the
+ceiling only limits how much knowledge can be bought.
+
+Section~\ref{sec:model} sets out the model. Section~\ref{sec:ordinary} defines the ordinary path and the
+benefit-cost index. Section~\ref{sec:value} proves the value formula. Section~\ref{sec:cutoff} gives the
+cutoff, the timing of research and the borderline case. Section~\ref{sec:examples} works through three
+constructed examples and reports numerical checks. Section~\ref{sec:discussion} relates the results to the
+literature and states their limits.
+
+\section{The model}\label{sec:model}
+
+\subsection{Technology and preferences}
+
+Time is continuous, $t\ge0$. The state is knowledge $A(t)>0$ and capital $K(t)>0$. The controls are the
+capital used in research, $R(t)\in[0,K(t)]$, and consumption $C(t)>0$. The laws of motion are
+\begin{equation}\label{eq:law}
+ \dot K=A^\zeta(K-R)^\alpha-\delta K-C,\qquad \dot A=F(A,R),
+\end{equation}
+with $0<\alpha<1$, $\zeta>0$ and $\delta>0$. Utility is $\int_0^\infty e^{-\rho t}u(C(t))\,dt$ with $\rho>0$
+and $u(C)=C^{1-\theta}/(1-\theta)$ for $\theta>0$, $\theta\ne1$, and $u(C)=\log C$ for $\theta=1$. We write
+$r=\rho+\delta$.
+
+\begin{assumption}[Research technology]\label{ass:F}
+$F:(0,\infty)\times[0,\infty)\to[0,\infty)$ is continuous; for each $A$, $F(A,\cdot)$ is concave and
+strictly increasing with $F(A,0)=0$; and the marginal productivity of research at zero,
+\[
+ B(A)=\lim_{R\downarrow0}\frac{F(A,R)}{R},
+\]
+is finite, positive and continuous in $A$.
+\end{assumption}
+
+Concavity implies $F(A,R)\le B(A)R$, so producing knowledge at rate $w$ requires at least
+\begin{equation}\label{eq:inverse}
+ R\ \ge\ \frac{w}{B(A)}
+\end{equation}
+units of capital. Concavity also implies that $F(A,R)/R$ increases to $B(A)$ as $R\downarrow0$; since the
+limit is continuous, Dini's theorem makes the convergence uniform for $A$ in compact sets. For the boundary
+cases we use a quantitative form of strict concavity.
+
+\begin{assumption}[Strict concavity at the origin]\label{ass:strict}
+For an interval $[a,H]$ and a capital bound $\bar K$: $B$ is Lipschitz on $[a,H]$, and there is $\kappa>0$
+such that $w=F(A,R)$ with $A\in[a,H]$ and $0\le R\le\bar K$ implies $R\ge w/B(A)+\kappa w^2$.
+\end{assumption}
+
+\paragraph{The harmonic research technology.} Our examples use
+\begin{equation}\label{eq:harmonic}
+ F(A,R)=\frac{B(A)R}{1+B(A)R/S(A)},
+\end{equation}
+with $B,S$ positive and continuous. Research output is the harmonic combination of a linear term $B(A)R$
+and a capacity $S(A)$, which bounds research output whatever the capital used; one may think of $S$ as the
+number of scientists. The technology satisfies Assumption~\ref{ass:F}. The capital needed for knowledge
+growth $w<S(A)$ is
+\[
+ R=\frac{w}{B(A)\bigl(1-w/S(A)\bigr)}\ \ge\ \frac{w}{B(A)}+\frac{w^2}{B(A)S(A)},
+\]
+so Assumption~\ref{ass:strict} holds with $\kappa=1/\max_{[a,H]}(BS)$ whenever $B$ is Lipschitz.
+
+\subsection{Plans and the ceiling problem}
+
+A \emph{plan} from $(A_0,K_0)$ is a pair of measurable controls $(R,C)$, locally integrable, with
+$0\le R\le K$ and $C>0$, such that the solution $(A,K)$ of \eqref{eq:law} is absolutely continuous and has
+$K>0$ at all dates. Knowledge never falls, since $F\ge0$. For a ceiling $H>A_0$ let $\mathcal P_H(A_0,K_0)$
+be the set of plans with $A(t)\le H$ for all $t$. Along such a plan $\dot K\le H^\zeta K^\alpha-\delta K$, so
+\begin{equation}\label{eq:Kbar}
+ K(t)\le \bar K:=\max\bigl\{K_0,\ (H^\zeta/\delta)^{1/(1-\alpha)}\bigr\}.
+\end{equation}
+Integrating the capital equation gives $\int_0^\infty e^{-\rho t}C\,dt\le K_0+\int_0^\infty e^{-\rho t}
+H^\zeta\bar K^\alpha dt<\infty$, and since $u(C)\le u(1)+C-1$, the positive part of $e^{-\rho t}u(C)$ is
+integrable. The utility
+\[
+ J=\int_0^\infty e^{-\rho t}u(C(t))\,dt\in[-\infty,\infty)
+\]
+of a plan is therefore well defined. The ceiling problem is
+\[
+ V_h(K_0)=\sup\bigl\{J:\ \text{plans in }\mathcal P_{a+h}(a,K_0)\bigr\},\qquad h>0,
+\]
+from inherited knowledge $a$. The plan with $R\equiv0$ keeps $A\equiv a$; the best such plan is the
+ordinary Ramsey plan with value $V_o(K_0)$. Since this plan is in $\mathcal P_{a+h}$, $V_h\ge V_o$. After
+the ceiling has been reached the planner simply continues to save with $R=0$: the ceiling is a bound on
+what research can achieve, not a target that must be met, and no welfare is lost by stopping.
+
+The question is when $V_h>V_o$ for small $h$, which plans come close to $V_h$, and when the ordinary plan
+is the unique optimum. We do not need an optimal plan to exist for the main statements; where we speak of
+optimal plans, the statements apply to every optimal plan that exists.
+
+\subsection{Finite-time escape is feasible}
+
+The ceiling is not a feature of the technology. Without it, knowledge can become infinite at a finite date
+on feasible plans. The following proposition shows this for the class used in the examples.
+
+\begin{proposition}[A feasible explosion]\label{prop:escape}
+Let $\zeta=1$, $\alpha=1/2$ and the harmonic technology \eqref{eq:harmonic} with $B(A)=b\sqrt A$ and
+$S(A)=LA^{3/2}$, $b,L>0$. From every $(A_0,K_0)$ with $A_0,K_0>0$ there is a plan without a ceiling, with
+positive consumption at all dates, along which $A(t)\to\infty$ as $t$ tends to a finite date $T$.
+\end{proposition}
+
+\begin{proof}
+Take $\kappa>0$ so small that $b\kappa^{3/2}\le1/\sqrt2$, $\kappa<A_0/\delta^2$ and
+$2\sqrt2\,\delta\sqrt\kappa<\sqrt{A_0}$. First bring capital to $\kappa A_0$ with $R=0$: if $K_0>\kappa A_0$,
+consume $C=A_0\sqrt K-\delta K+(K_0-\kappa A_0)/s$ on $[0,s]$, which is positive for $s>0$ small enough
+(it suffices that $(K_0-\kappa A_0)/s>\delta K_0$) and lowers $K$ linearly to
+$\kappa A_0$ at $s$; if $K_0<\kappa A_0$, consume half of net output, $C=\tfrac12(A_0\sqrt K-\delta K)$, which
+is positive while $K<A_0^2/\delta^2$; then $\dot K=\tfrac12(A_0\sqrt K-\delta K)$ is bounded below by a
+positive constant on $[K_0,\kappa A_0]$ since $\kappa A_0<A_0^2/\delta^2$, so $K$ reaches $\kappa A_0$ in finite
+time. From then on keep $K=\kappa A$ and $R=K/2$. Knowledge grows at
+\[
+ \dot A=\frac{b\kappa A^{3/2}/2}{1+b\kappa/(2L)}=gA^{3/2},\qquad g=\frac{b\kappa L}{2L+b\kappa}\le\frac{b\kappa}2,
+\]
+so $A(t)^{-1/2}=A_0^{-1/2}-g(t-t_1)/2$ from the switching date $t_1$, and $A\to\infty$ at $T=t_1+2/(g\sqrt{A_0})$.
+Keeping $K=\kappa A$ requires $\dot K=\kappa gA^{3/2}$, which leaves consumption
+\[
+ C=\sqrt{\kappa/2}\,A^{3/2}-\delta\kappa A-\kappa gA^{3/2}
+ \ \ge\ A\Bigl[\bigl(\sqrt{\kappa/2}-b\kappa^2/2\bigr)\sqrt A-\delta\kappa\Bigr]
+ \ \ge\ A\Bigl[\tfrac12\sqrt{\kappa/2}\,\sqrt{A_0}-\delta\kappa\Bigr]>0,
+\]
+using $b\kappa^2/2\le\tfrac12\sqrt{\kappa/2}$ (which is $b\kappa^{3/2}\le1/\sqrt2$), $A\ge A_0$ and the choice of
+$\kappa$.
+\end{proof}
+
+So the same economy that we study near a ceiling can, without a ceiling, push knowledge to infinity in
+finite time. Whether the \emph{optimal} plan does so is a different question, to which we return in
+Section~\ref{sec:discussion}.
+
+\section{The ordinary path and the benefit-cost index}\label{sec:ordinary}
+
+\subsection{The ordinary path}
+
+Fix knowledge $a$. The ordinary problem is the Ramsey problem with production $a^\zeta k^\alpha$. Its
+steady state is
+\[
+ k_*=\Bigl(\frac{\alpha a^\zeta}{r}\Bigr)^{1/(1-\alpha)},\qquad c_*=a^\zeta k_*^\alpha-\delta k_*,
+\]
+and from each $K_0>0$ the saddle path $(k(t),c(t))$ solves
+\begin{equation}\label{eq:euler}
+ \dot k=a^\zeta k^\alpha-\delta k-c,\qquad \frac{\dot c}{c}=\frac{\lambda-r}{\theta},\qquad
+ \lambda(t)=\alpha a^\zeta k(t)^{\alpha-1},
+\end{equation}
+with $c(t)=\phi(k(t))$ for a continuous, strictly increasing policy function $\phi$ that is continuously
+differentiable. Along the saddle path $k$ is monotone and converges to $k_*$, and paths from different
+initial stocks do not cross: if $K_0<K_0'$, then $k(t)<k'(t)$ for all $t$, because both solve the same
+autonomous equation $\dot k=a^\zeta k^\alpha-\delta k-\phi(k)$. These are standard facts about the
+one-sector model \cite{ramsey,cass,acemoglu}; Appendix~\ref{app:ordinary} lists them. We write
+\[
+ q(t)=u'(c(t))=c(t)^{-\theta}
+\]
+for the marginal utility along the ordinary path; by \eqref{eq:euler}, $\dot q=(r-\lambda)q$. Lemma~\ref{lem:support}
+below, applied with $h=0$, shows that the saddle path is the unique optimal ordinary plan, so $V_o(K_0)$ is
+its utility.
+
+\subsection{The value of knowledge and the cost of research}
+
+Define, along the ordinary path from $K_0$,
+\begin{equation}\label{eq:Q}
+ Q(t)=\int_t^\infty e^{-\rho(s-t)}q(s)k(s)^\alpha\,ds .
+\end{equation}
+One more unit of knowledge from date $t$ on raises output at each later date $s$ by
+$\zeta a^{\zeta-1}k(s)^\alpha$, so $\zeta a^{\zeta-1}Q(t)$ is the value at $t$, in utility, of a unit of
+knowledge bought at $t$. Buying the unit requires $1/B(a)$ units of capital in the laboratory for an
+instant, which costs $\lambda(t)/B(a)$ units of output, worth $q(t)\lambda(t)/B(a)$ in utility. The
+discounted surplus of buying a unit of knowledge at date $t$ is
+\begin{equation}\label{eq:M}
+ M(t)=e^{-\rho t}\Bigl[\zeta a^{\zeta-1}Q(t)-\frac{q(t)\lambda(t)}{B(a)}\Bigr],
+ \qquad M^*=\max\Bigl\{0,\ \sup_{t\ge0}M(t)\Bigr\}.
+\end{equation}
+Because $k$, $c$, $q$ and $\lambda$ converge to positive limits, $e^{-\rho t}Q(t)$ and
+$e^{-\rho t}q(t)\lambda(t)$ are bounded and continuous, and $M(t)\to0$ as $t\to\infty$. If $\sup M>0$ the
+supremum is therefore attained, and the set of maximizers is compact.
+
+\begin{definition}[Benefit-cost index]
+For $K>0$ let $(k_K,q_K,\lambda_K,Q_K)$ denote the objects above along the ordinary path from $K$, and
+\[
+ \Gamma(K)=\frac{B(a)\,\zeta a^{\zeta-1}\,Q_K(0)}{q_K(0)\,\lambda_K(0)} .
+\]
+\end{definition}
+
+$\Gamma(K)$ is the ratio of the value of a unit of knowledge bought immediately to its cost, when
+capital is $K$. Using $\dot q=(r-\lambda)q$, the ratio $Q_K(0)/q_K(0)$ can be written without prices:
+\begin{equation}\label{eq:ratio}
+ \frac{Q_K(0)}{q_K(0)}=\int_0^\infty \exp\Bigl(\delta u-\int_0^u\lambda_K(s)\,ds\Bigr)\,k_K(u)^\alpha\,du .
+\end{equation}
+
+\begin{lemma}[The index]\label{lem:gamma}
+\begin{enumerate}
+\item[(a)] $\Gamma$ is continuous and strictly increasing on $(0,\infty)$, $\Gamma(K)\to0$ as $K\to0$ and
+$\Gamma(K)\to\infty$ as $K\to\infty$. Hence there is a unique $K_c>0$ with $\Gamma(K_c)=1$.
+\item[(b)] At the steady state,
+\[
+ \Gamma(k_*)=\frac{B(a)\,\zeta a^{\zeta-1}k_*^\alpha}{\rho\, r},
+\]
+and $K_c>k_*$, $K_c=k_*$ or $K_c<k_*$ according as $\Gamma(k_*)<1$, $=1$ or $>1$.
+\item[(c)] Along the ordinary path from any $K_0$,
+\begin{equation}\label{eq:Msign}
+ M(t)=e^{-\rho t}\,\frac{q(t)\lambda(t)}{B(a)}\,\bigl[\Gamma(k(t))-1\bigr],
+\end{equation}
+so $M(t)>0$ if and only if $k(t)>K_c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(c) The ordinary path from $k(t)$ is the continuation of the ordinary path from $K_0$, because the saddle
+path is generated by the autonomous equation $\dot k=a^\zeta k^\alpha-\delta k-\phi(k)$. Hence
+$Q(t)/q(t)=Q_{k(t)}(0)/q_{k(t)}(0)$ and $\lambda(t)=\lambda_{k(t)}(0)$, and \eqref{eq:Msign} follows from the
+definitions. Since $q\lambda>0$, the sign of $M(t)$ is that of $\Gamma(k(t))-1$, which by (a) is positive
+if and only if $k(t)>K_c$.
+
+(b) At $k_*$ the path is constant with $\lambda=r$, so \eqref{eq:ratio} equals $k_*^\alpha/\rho$ and
+$\Gamma(k_*)=B(a)\zeta a^{\zeta-1}k_*^\alpha/(\rho r)$. The comparison of $K_c$ with $k_*$ follows from
+monotonicity.
+
+(a) Monotonicity. Let $K<K'$. The paths satisfy $k_K(u)<k_{K'}(u)$ for all $u$, so
+$\lambda_K(u)>\lambda_{K'}(u)$, and the integrand of \eqref{eq:ratio} is strictly larger for $K'$ at every
+$u$. Also $1/\lambda_K(0)=K^{1-\alpha}/(\alpha a^\zeta)$ is strictly increasing. Hence $\Gamma(K)<\Gamma(K')$.
+
+Continuity. The path $k_K(u)$ depends continuously on $K$ for each $u$, because $\phi$ is locally Lipschitz.
+For $K$ in a compact interval $[K_1,K_2]$, $k_K(u)\le k_{K_2}(u)\le\max(K_2,k_*)$ and
+$\exp(\delta u-\int_0^u\lambda_K)\le\exp(\delta u-\int_0^u\lambda_{K_2})$, which is integrable because
+$\lambda_{K_2}(s)\to r>\delta$. Dominated convergence gives continuity of \eqref{eq:ratio} and so of $\Gamma$.
+
+Limits. If $K<k_*$, the path stays below $k_*$, so $\lambda_K\ge r$ and $k_K\le k_*$; then
+\eqref{eq:ratio} is at most $k_*^\alpha/\rho$ and $\Gamma(K)\le B(a)\zeta a^{\zeta-1}k_*^\alpha
+K^{1-\alpha}/(\rho\alpha a^\zeta)\to0$. If $K>k_*$, the path stays above $k_*$, so $\lambda_K\le r$ and
+$k_K\ge k_*$; then \eqref{eq:ratio} is at least $k_*^\alpha/\rho$ and $\Gamma(K)\ge B(a)\zeta a^{\zeta-1}
+k_*^\alpha K^{1-\alpha}/(\rho\alpha a^\zeta)\to\infty$.
+\end{proof}
+
+The cutoff $K_c$ does not depend on the research capacity, or on any feature of $F$ other than its slope
+$B(a)$ at zero research, because the cost of the first units of knowledge is set by that slope.
+
+\section{The value of a small ceiling}\label{sec:value}
+
+The key step is an inequality that bounds the gain of \emph{any} plan over the ordinary plan by the
+research it does, valued at the prices of the ordinary path.
+
+\begin{lemma}[Support inequality]\label{lem:support}
+Let $h\ge0$ and let $(A,K,R,C)$ be a plan in $\mathcal P_{a+h}(a,K_0)$ with utility $J>-\infty$. Write
+$w=\dot A$, $\eta(t)=A(t)-a$ and $p=\zeta/(1-\alpha)-1$. Then
+\begin{equation}\label{eq:support}
+ J-V_o\ \le\ \int_0^\infty e^{-\rho t}\Bigl[\zeta a^{\zeta-1}\Bigl(\frac{A(t)}a\Bigr)^{p}Q(t)\,w(t)
+ -q(t)\lambda(t)R(t)\Bigr]dt\ -\ D_u,
+\end{equation}
+where $D_u=\int_0^\infty e^{-\rho t}\bigl[u(c)+q(C-c)-u(C)\bigr]dt\ge0$, with $D_u=0$ only if $C=c$
+almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Let $X=A^{\zeta/(1-\alpha)}$, $x=a^{\zeta/(1-\alpha)}$ and $G=K-R$. Output is $A^\zeta G^\alpha=f(X,G)$ with
+$f(X,G)=X^{1-\alpha}G^\alpha$, which is concave and homogeneous of degree one. The tangent plane at
+$(x,k(t))$ lies above $f$:
+\[
+ A^\zeta G^\alpha\ \le\ a^\zeta k^\alpha+\lambda\,(G-k)+\pi\,(X-x),\qquad
+ \pi(t)=(1-\alpha)\,\frac{a^\zeta k(t)^\alpha}{x},
+\]
+since $f_G(x,k)=\alpha a^\zeta k^{\alpha-1}=\lambda$ and $f_X(x,k)=(1-\alpha)x^{-\alpha}k^\alpha$. Concavity
+of $u$ gives $u(C)=u(c)+q(C-c)-[u(c)+q(C-c)-u(C)]$ with a nonnegative bracket, which vanishes only at
+$C=c$ because $u$ is strictly concave. Subtracting the two budget identities,
+\[
+ C-c=\bigl(A^\zeta G^\alpha-a^\zeta k^\alpha\bigr)-\delta(K-k)-(\dot K-\dot k)
+ \le \lambda(K-k)-\lambda R+\pi(X-x)-\delta(K-k)-(\dot K-\dot k).
+\]
+Multiply by $e^{-\rho t}q\ge0$ and integrate over $[0,T]$. Integration by parts, with $K(0)=k(0)$ and
+$\tfrac{d}{dt}(e^{-\rho t}q)=e^{-\rho t}(\dot q-\rho q)=e^{-\rho t}(\delta-\lambda)q$, gives
+\[
+ -\int_0^T e^{-\rho t}q(\dot K-\dot k)\,dt=-e^{-\rho T}q(T)\bigl(K(T)-k(T)\bigr)
+ +\int_0^T e^{-\rho t}(\delta-\lambda)q\,(K-k)\,dt .
+\]
+The terms in $K-k$ cancel. The boundary term tends to zero because $K$ and $k$ are bounded and $q$
+converges. For the knowledge term write $X(t)-x=\int_0^t\dot X(s)\,ds$ with
+$\dot X=\frac{\zeta}{1-\alpha}\frac xa\bigl(\frac Aa\bigr)^{p}w\ge0$; by Tonelli's theorem,
+\[
+ \int_0^\infty e^{-\rho t}q\,\pi\,(X-x)\,dt=\int_0^\infty\dot X(s)\int_s^\infty e^{-\rho t}q(t)\pi(t)\,dt\,ds
+ =\int_0^\infty e^{-\rho s}\zeta a^{\zeta-1}\Bigl(\frac{A(s)}a\Bigr)^{p}Q(s)\,w(s)\,ds .
+\]
+All integrals are finite because $X-x$, $K$, $k$, $R\le K$ are bounded and $e^{-\rho t}q$ is integrable.
+Letting $T\to\infty$ and collecting terms gives \eqref{eq:support}.
+\end{proof}
+
+With $h=0$ the plan has $w=0$ and, since $F(a,\cdot)$ is strictly increasing, $R=0$ almost everywhere; the
+lemma then says $J\le V_o-D_u$, so the saddle path is the unique optimal ordinary plan, as claimed in
+Section~\ref{sec:ordinary}.
+
+The inequality has a direct reading. A plan can gain over the ordinary path only through the knowledge it
+buys, each unit valued at $\zeta a^{\zeta-1}Q$ at its purchase date, and it pays for that knowledge with the
+output lost on the capital it moves into the laboratory, valued at $q\lambda$. Changes in the capital path
+and in consumption can only lose, at the prices of the ordinary path. The inequality holds for every plan,
+whatever the timing of research and however concentrated it is.
+
+\begin{theorem}[Value of a small ceiling]\label{thm:value}
+Under Assumption~\ref{ass:F}, for every $K_0>0$,
+\[
+ \lim_{h\downarrow0}\frac{V_h(K_0)-V_o(K_0)}{h}=M^* .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Let $\bar\varepsilon_h=\max_{A\in[a,a+h]}(A/a)^{p}$ and $\bar B_h=\max_{[a,a+h]}B$. By
+\eqref{eq:inverse}, $R\ge w/B(A)\ge w/\bar B_h$. Lemma~\ref{lem:support} gives, for every plan in
+$\mathcal P_{a+h}$,
+\[
+ J-V_o\le\int_0^\infty m_h(t)\,w(t)\,dt,\qquad
+ m_h(t)=e^{-\rho t}\Bigl[\bar\varepsilon_h\zeta a^{\zeta-1}Q(t)-\frac{q(t)\lambda(t)}{\bar B_h}\Bigr].
+\]
+Since $w\ge0$ and $\int_0^\infty w\,dt=\lim_t A(t)-a\le h$, we get $J-V_o\le h\max\{0,\sup_t m_h\}$. As
+$h\downarrow0$, $\bar\varepsilon_h\to1$ and $\bar B_h\to B(a)$ by continuity of $B$; since
+$e^{-\rho t}Q$ and $e^{-\rho t}q\lambda$ are bounded, $m_h\to M$ uniformly on $[0,\infty)$. Taking the
+supremum over plans, $\limsup_{h\downarrow0}(V_h-V_o)/h\le M^*$.
+
+\emph{Lower bound.} Since $V_h\ge V_o$, it suffices to show $\liminf(V_h-V_o)/h\ge M(\tau)$ for every
+$\tau\ge0$. Fix $\tau\ge0$ and $\ell>0$. For small $h$ consider the plan that keeps capital on the ordinary
+path, $K=k$, produces knowledge at the constant rate $h/\ell$ on $[\tau,\tau+\ell]$ and not otherwise, uses
+the least capital that does so,
+\[
+ R(t)=\psi\bigl(A(t),h/\ell\bigr)\ \text{on }[\tau,\tau+\ell],\qquad R=0\ \text{otherwise},
+\]
+where $\psi(A,\cdot)$ is the inverse of $F(A,\cdot)$, and consumes what is left:
+$C=A^\zeta(k-R)^\alpha-\delta k-\dot k=c+A^\zeta(k-R)^\alpha-a^\zeta k^\alpha$. The plan reaches the ceiling
+exactly at $\tau+\ell$ and stays there. Because $F(A,R)/R\to B(A)$ uniformly on $[a,a+h_0]$ and $B$ is
+continuous, $\psi(A,w)=w/B(a)+o(w)$ uniformly for $A\in[a,a+h]$ as $h\to0$. Hence $R\to0$ and $C\to c$
+uniformly, so the plan is feasible with positive consumption for small $h$, and
+\[
+ \frac{C(t)-c(t)}h\ \longrightarrow\ g(t)=\zeta a^{\zeta-1}k(t)^\alpha\min\Bigl\{1,\frac{(t-\tau)^+}\ell\Bigr\}
+ -\frac{\lambda(t)}{\ell B(a)}\mathbf 1_{[\tau,\tau+\ell]}(t)
+\]
+uniformly in $t$, with $|C-c|/h$ bounded by a constant. Concavity gives $u(C)-u(c)\ge u'(C)(C-c)$, and
+$u'(C)\to q$ uniformly. By dominated convergence,
+\[
+ \liminf_{h\downarrow0}\frac{V_h-V_o}h\ \ge\ \int_0^\infty e^{-\rho t}q(t)g(t)\,dt
+ =\frac1\ell\int_\tau^{\tau+\ell}M(s)\,ds,
+\]
+where the equality uses $\int_\tau^\infty e^{-\rho t}qk^\alpha\min\{1,(t-\tau)/\ell\}\,dt
+=\ell^{-1}\int_\tau^{\tau+\ell}e^{-\rho s}Q(s)\,ds$. Letting $\ell\downarrow0$ and using continuity of $M$
+gives $\liminf(V_h-V_o)/h\ge M(\tau)$.
+\end{proof}
+
+The theorem does not need an optimal plan to exist, and it makes no assumption on how research is timed:
+the upper bound covers plans that research in short bursts at very high rates. Only the slope $B(a)$ of
+the research technology at zero matters for the first-order value.
+
+\begin{corollary}[Near-optimal plans]\label{cor:near}
+Suppose $M^*>0$. For each $h>0$ let a plan in $\mathcal P_{a+h}(a,K_0)$ have utility
+$J_h\ge V_h-\varepsilon_h h$ with $\varepsilon_h\to0$, and let $w_h=\dot A_h$. Then:
+\begin{enumerate}
+\item[(a)] $V_h>V_o$ for all small $h$, so the ordinary plan is not optimal, and every optimal plan that
+exists researches;
+\item[(b)] the knowledge bought, $\int_0^\infty w_h\,dt$, divided by $h$ tends to one;
+\item[(c)] for every open set $U$ containing the maximizers of $M$,
+$h^{-1}\int_{[0,\infty)\setminus U}w_h\,dt\to0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) is immediate from Theorem~\ref{thm:value}. Let $\bar m_h=\sup_t m_h(t)$, which tends to $M^*$. From
+the proof of the theorem, $(M^*-o(1))h\le J_h-V_o\le\int m_hw_h\le\bar m_h\int w_h$, which gives (b). For
+(c), $\int(\bar m_h-m_h)w_h\le\bar m_hh-(J_h-V_o)=o(h)$. Since $M$ is continuous and tends to zero at
+infinity while $M^*>0$, there is $\gamma>0$ with $M\le M^*-\gamma$ outside $U$; for small $h$,
+$\bar m_h-m_h\ge\gamma/2$ outside $U$, so $\int_{[0,\infty)\setminus U}w_h\le 2o(h)/\gamma$.
+\end{proof}
+
+The corollary is about the share of knowledge bought on each set of dates. It does not say that a
+near-optimal plan reaches the ceiling at a finite date, nor does it identify the date of the last purchase:
+a vanishing share of the knowledge may be bought late.
+
+\section{Which stocks research, and when}\label{sec:cutoff}
+
+\subsection{The cutoff}
+
+Combining Theorem~\ref{thm:value} with Lemma~\ref{lem:gamma} gives the classification. Note that
+$\sup_t\Gamma(k(t))$ equals $\Gamma(K_0)$ if $K_0\ge k_*$ (capital falls along the path) and $\Gamma(k_*)$ if
+$K_0<k_*$ (capital rises towards $k_*$ without reaching it).
+
+\begin{theorem}[A unique cutoff stock]\label{thm:cutoff}
+Let Assumption~\ref{ass:F} hold and let $K_c$ be the root of $\Gamma(K_c)=1$.
+\begin{enumerate}
+\item[(a)] \emph{Research.} If $K_0>K_c$, or if $\Gamma(k_*)>1$, then $M^*>0$: the conclusions of
+Theorem~\ref{thm:value} and Corollary~\ref{cor:near} hold, and the value of the ceiling grows like $M^*h$.
+\item[(b)] \emph{No research below the cutoff.} If $\Gamma(k_*)<1$ and $K_0<K_c$, there is $\bar h>0$ such
+that for every $h\in(0,\bar h)$ every plan in $\mathcal P_{a+h}(a,K_0)$ other than the ordinary plan has
+$J<V_o$. The ordinary plan is the unique optimal plan.
+\item[(c)] \emph{The cutoff itself.} If $\Gamma(k_*)<1$, $K_0=K_c$, and Assumption~\ref{ass:strict} holds on
+some $[a,a+h_0]$ with the bound \eqref{eq:Kbar}, the conclusion of (b) holds.
+\end{enumerate}
+If $\Gamma(k_*)=1$, part (a) applies to $K_0>k_*$; for $K_0\le k_*$ the first-order value is $M^*=0$ and
+Proposition~\ref{prop:capacity} below gives a sufficient condition for the conclusion of (b).
+\end{theorem}
+
+\begin{proof}
+(a) If $K_0>K_c$, $M(0)>0$ by \eqref{eq:Msign}. If $\Gamma(k_*)>1$, then $\Gamma(k(t))\to\Gamma(k_*)>1$,
+so $M(t)>0$ for large $t$. In both cases $M^*>0$.
+
+(b) Let $\bar\gamma=\sup_t\Gamma(k(t))$; by the remark before the theorem, $\bar\gamma=\Gamma(k_*)<1$ if
+$K_0\le k_*$ and $\bar\gamma=\Gamma(K_0)<1$ if $k_*<K_0<K_c$. Take any plan in $\mathcal P_{a+h}$ with
+$J>-\infty$. Using $R\ge w/\bar B_h$ in \eqref{eq:support} and \eqref{eq:Msign},
+\[
+ J-V_o\le\int_0^\infty e^{-\rho t}\frac{q\lambda}{B(a)}\Bigl[\bar\varepsilon_h\Gamma(k(t))
+ -\frac{B(a)}{\bar B_h}\Bigr]w\,dt-D_u
+ \le-\,c_h\int_0^\infty e^{-\rho t}q\lambda\,w\,dt-D_u,
+\]
+with $c_h=(B(a)/\bar B_h-\bar\varepsilon_h\bar\gamma)/B(a)$, which is positive for $h$ below some $\bar h$.
+Hence $J\le V_o$, with equality only if $w=0$ and $C=c$ almost everywhere. If $w=0$ almost everywhere then
+$A\equiv a$ and, since $F(a,\cdot)$ is strictly increasing, $R=0$ almost everywhere; with $C=c$ the capital
+equation then gives $K=k$. So every plan other than the ordinary plan has $J<V_o$.
+
+(c) Now $K_0=K_c>k_*$, so $k(t)$ falls from $K_c$ towards $k_*$, $\Gamma(k(0))=1$ and $\Gamma(k(t))<1$ for
+$t>0$. The first-order argument of (b) fails near $t=0$, and we use the curvature of research. By
+Assumption~\ref{ass:strict}, $R\ge w/B(A)+\kappa w^2$, and for $\eta=A-a\in[0,h_0]$ there are constants
+$c_1,c_2$ with $(A/a)^p\le1+c_1\eta$ and $1/B(A)\ge1/B(a)-c_2\eta$. Substituting in \eqref{eq:support}
+and using \eqref{eq:Msign},
+\[
+ J-V_o\le\int_0^\infty\Bigl\{e^{-\rho t}\frac{q\lambda}{B(a)}\bigl[\Gamma(k(t))-1\bigr]w
+ +e^{-\rho t}N_0\,\eta w-e^{-\rho t}q\lambda\kappa w^2\Bigr\}dt-D_u,
+\]
+where $N_0=\sup_t\bigl(c_1\zeta a^{\zeta-1}Q(t)+c_2q(t)\lambda(t)\bigr)<\infty$. Let $n_0=\inf_tq\lambda>0$.
+Choose $\tau>0$ with $N_0\tau e^{\rho\tau}\le\kappa n_0$. On $[0,\tau]$ the first term is at most zero, and
+since $\eta(t)=\int_0^tw$ and $\eta(\tau)^2\le\tau\int_0^\tau w^2$ by the Cauchy--Schwarz inequality,
+\[
+ \int_0^\tau e^{-\rho t}N_0\,\eta w\,dt\le N_0\int_0^\tau\eta w\,dt=\frac{N_0}2\eta(\tau)^2
+ \le\frac{N_0\tau e^{\rho\tau}}2\int_0^\tau e^{-\rho t}w^2dt\le\frac{\kappa n_0}2\int_0^\tau e^{-\rho t}w^2dt.
+\]
+So the integrand over $[0,\tau]$ contributes at most $-\frac{\kappa n_0}{2}\int_0^\tau e^{-\rho t}w^2\,dt$. On
+$[\tau,\infty)$, $\Gamma(k(t))\le\Gamma(k(\tau))=:\gamma_\tau<1$ and $\eta\le h$, so the integrand is at most
+$e^{-\rho t}\bigl[-n_0(1-\gamma_\tau)/B(a)+N_0h\bigr]w$, which is at most
+$-e^{-\rho t}n_0(1-\gamma_\tau)w/(2B(a))$ once $h\le n_0(1-\gamma_\tau)/(2B(a)N_0)$. Hence $J<V_o$ unless
+$w=0$ and $C=c$ almost everywhere, and the argument ends as in (b).
+\end{proof}
+
+In words: an economy whose ordinary path never has capital above $K_c$ does not research near the ceiling,
+and one whose ordinary path does, researches. Two configurations are possible.
+\begin{itemize}
+\item If $\Gamma(k_*)<1$, the cutoff lies above the steady state. Economies that start with capital at or
+below $K_c$ (at $K_c$ itself under Assumption~\ref{ass:strict}), including all economies below the steady
+state, do not research; economies above $K_c$ do.
+\item If $\Gamma(k_*)>1$, the cutoff lies below the steady state, and every economy researches eventually,
+whatever its inherited capital.
+\end{itemize}
+The steady-state index $\Gamma(k_*)=B(a)\zeta a^{\zeta-1}k_*^\alpha/(\rho r)$ is the present value, at the
+discount rate $\rho$, of the output gain of a unit of knowledge, divided by its cost in output,
+$r/B(a)$. Research productivity $B(a)$ and the output elasticity of knowledge raise it; a high discount rate
+and fast depreciation lower it.
+
+\subsection{The timing of research}
+
+\begin{proposition}[Timing]\label{prop:timing}
+Suppose $M^*>0$, and let near-optimal plans be as in Corollary~\ref{cor:near}.
+\begin{enumerate}
+\item[(a)] The maximizers of $M$ lie in $\{t:\ k(t)>K_c\}$, so near-optimal plans buy almost all the
+knowledge, as $h\to0$, close to dates at which ordinary capital exceeds the cutoff.
+\item[(b)] \emph{Immediate research.} Let $K_0>\max\{K_c,k_*\}$. Then $M$ is strictly decreasing on the
+dates at which it is positive, its only maximizer is $t=0$, and near-optimal plans buy almost all the
+knowledge in an arbitrarily short interval after date $0$ as $h\to0$.
+\item[(c)] \emph{Postponed research.} Let $K_c<k_*$ and $K_0<K_c$, and let $t_c$ be the date at which
+$k(t_c)=K_c$. Then $M<0$ on $[0,t_c)$, and near-optimal plans buy a vanishing share of the knowledge before
+$t_c$. Moreover there is a nonempty compact set $\hat K\subset(K_c,k_*)$ of capital stocks, which does not depend on
+$K_0$, such that for every $K_0\le K_c$ the maximizers of $M$ are exactly the dates at which $k(t)\in\hat K$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) follows from \eqref{eq:Msign}: $M^*>0$ is attained only where $M>0$.
+
+(b) Write $\beta=B(a)\zeta a^{\zeta-1}$. On the path from $K_0>k_*$, $k$ falls towards $k_*$, so $\dot k\le0$
+and $\lambda(t)<r$. Since $e^{-\rho t}Q(t)=\int_t^\infty e^{-\rho s}qk^\alpha ds$ and
+$\frac{d}{dt}\log(e^{-\rho t}q\lambda)=-\rho+(r-\lambda)+(\alpha-1)\dot k/k=\delta-\lambda-(1-\alpha)\dot k/k$,
+\[
+ M'(t)=-\frac{e^{-\rho t}q(t)}{B(a)}\Bigl[\beta k^\alpha-\lambda(\lambda-\delta)-(1-\alpha)\lambda\frac{\dot k}{k}\Bigr],
+\]
+with $k,\lambda$ evaluated at $t$. The last term in the bracket is nonnegative, so $M'(t)<0$ whenever
+$\beta k(t)^\alpha>\chi(k(t))$, where $\chi(k)=\lambda(k)(\lambda(k)-\delta)$ and $\lambda(k)=\alpha a^\zeta k^{\alpha-1}$.
+Note that $\chi\le0$ where $\lambda\le\delta$ and that $\chi$ is increasing in $\lambda$ where $\lambda>\delta$.
+
+If $K_c<k_*$, then $M>0$ at all dates by \eqref{eq:Msign}, and for $k>k_*$ either $\chi(k)\le0<\beta k^\alpha$ or
+$\chi(k)<r(r-\delta)=\rho r<\Gamma(k_*)\rho r=\beta k_*^\alpha<\beta k^\alpha$, by Lemma~\ref{lem:gamma}(b).
+
+If $K_c\ge k_*$, $M(t)>0$ exactly when $k(t)>K_c$. Let $\lambda_c=\lambda(K_c)$ and let $P_c$ be the integral
+\eqref{eq:ratio} at $K_c$, so that $\beta P_c=\lambda_c$ because $\Gamma(K_c)=1$. Along the path from $K_c$
+capital does not exceed $K_c$, so $\lambda\ge\lambda_c$; if $\lambda_c>\delta$ this gives
+$P_c\le K_c^\alpha\int_0^\infty e^{-(\lambda_c-\delta)u}du=K_c^\alpha/(\lambda_c-\delta)$, that is
+$\beta K_c^\alpha\ge\lambda_c(\lambda_c-\delta)=\chi(K_c)$. Now let $k>K_c$. Either $\lambda(k)\le\delta$ and
+$\chi(k)\le0<\beta k^\alpha$, or $\delta<\lambda(k)<\lambda_c$ and $\chi(k)<\chi(K_c)\le\beta K_c^\alpha<\beta k^\alpha$.
+
+In both cases $M$ is strictly decreasing on the dates at which it is positive. Since $M(0)>0$ and the
+positive dates form an initial interval (all dates, or the dates before $k$ falls to $K_c$), the only maximizer
+is $t=0$, and Corollary~\ref{cor:near}(c) applies with $U=[0,\epsilon)$.
+
+(c) On $[0,t_c)$, $k(t)<K_c$, so $M<0$ by \eqref{eq:Msign}, and the maximizers lie after $t_c$. Write
+$M(t)=e^{-\rho t}G(k(t))$ with $G(k)=\phi(k)^{-\theta}\lambda(k)[\Gamma(k)-1]/B(a)$, and let
+$\sigma(k)=\int_{K_c}^{k}dx/\dot k(x)$, $k\in[K_c,k_*)$, be the time the ordinary path takes to rise from $K_c$ to
+$k$; here $\dot k(x)>0$ is the ordinary drift at $x$. Along the path from $K_0\le K_c$ the date at which
+capital equals $k\ge K_c$ is $t_c+\sigma(k)$, so $M=e^{-\rho t_c}\,\Psi(k)$ with $\Psi(k)=e^{-\rho\sigma(k)}G(k)$.
+The function $\Psi$ does not depend on $K_0$; it is continuous, zero at $K_c$, positive on $(K_c,k_*)$ and
+tends to zero as $k\to k_*$, because $\sigma(k)\to\infty$ and $G$ is bounded. Its set of maximizers $\hat K$
+is therefore nonempty, compact and contained in $(K_c,k_*)$, and since $M\le0$ before $t_c$, the maximizers of $M$
+are the dates at which $k(t)\in\hat K$.
+\end{proof}
+
+Part (c) has a simple economic reading. A poor economy that will eventually find research worthwhile does
+not research early, when capital is scarce and its marginal product is high. It waits until capital has
+reached a level at which the discounted surplus of research is greatest, and that level is the same
+whatever the economy's starting point; poorer economies reach it later.
+
+\subsection{The borderline case and research capacity}
+
+When $\Gamma(k_*)=1$ the cutoff coincides with the steady state. For $K_0\le k_*$ the index along the
+ordinary path is at most one and approaches one, so $M^*=0$: the first-order value of research is zero, and
+whether research pays depends on the second-order cost of research and the second-order gain from more
+knowledge. A bound on research capacity settles the question for all ceilings in a range, not only for
+small ones.
+
+\begin{proposition}[Borderline case]\label{prop:capacity}
+Let $\Gamma(k_*)=1$, $0<K_0\le k_*$ and $H>a$. Suppose that for $A\in[a,H]$,
+\[
+ \Bigl(\frac Aa\Bigr)^p\le1+c_X(A-a),\qquad \frac{B(a)}{B(A)}\ge1-d\,(A-a),
+\]
+and that Assumption~\ref{ass:strict} holds on $[a,H]$ with constant $\kappa$ and the bound \eqref{eq:Kbar}. If
+\begin{equation}\label{eq:capacity}
+ \frac2\rho\,(c_X+d)<\kappa\,B(a),
+\end{equation}
+then for every ceiling $a+h\le H$ the ordinary plan is the unique optimal plan: every other plan in
+$\mathcal P_{a+h}(a,K_0)$ has $J<V_o$. For $K_0>k_*$, Theorem~\ref{thm:cutoff}(a) applies.
+\end{proposition}
+
+\begin{proof}
+Because $K_0\le k_*$, $k$ and $c$ are nondecreasing, so $q$ and $\lambda$ are nonincreasing, and $\Gamma(k(t))\le1$.
+Let $W(t)=e^{-\rho t}q(t)\lambda(t)/B(a)$; then $W(t)\le W(s)e^{-\rho(t-s)}$ for $t\ge s$, and by
+\eqref{eq:Msign} $e^{-\rho t}\zeta a^{\zeta-1}Q(t)\le W(t)$. In \eqref{eq:support} use $(A/a)^p\le1+c_X\eta$ and
+$e^{-\rho t}q\lambda R\ge e^{-\rho t}q\lambda(w/B(A)+\kappa w^2)\ge W[(1-d\eta)w+B(a)\kappa w^2]$:
+\[
+ J-V_o\le\int_0^\infty W\bigl[(c_X+d)\,\eta w-B(a)\kappa w^2\bigr]dt-D_u .
+\]
+Let $v=\sqrt W\,w$. Since $\eta(t)=\int_0^tw$,
+$\sqrt{W(t)}\,\eta(t)\le\int_0^te^{-\rho(t-s)/2}v(s)\,ds$, the convolution of $v$ with
+$g(u)=e^{-\rho u/2}\mathbf 1_{u\ge0}$. By the Cauchy--Schwarz and Young inequalities,
+\[
+ \int_0^\infty W\eta w\,dt=\int_0^\infty(\sqrt W\eta)\,v\,dt\le\|g*v\|_2\|v\|_2\le\|g\|_1\|v\|_2^2
+ =\frac2\rho\int_0^\infty Ww^2\,dt,
+\]
+and $\int Ww^2<\infty$ because $W\le W(0)e^{-\rho t}$ and $w\le\max_{[a,H]}F(\cdot,\bar K)$. Hence
+\[
+ J-V_o\le-\Bigl[\kappa B(a)-\frac2\rho(c_X+d)\Bigr]\int_0^\infty Ww^2\,dt-D_u,
+\]
+which is negative unless $w=0$ and $C=c$ almost everywhere; the argument ends as in Theorem~\ref{thm:cutoff}(b).
+\end{proof}
+
+For the harmonic technology with $\zeta=1$, $\alpha=1/2$, $B(A)=b\sqrt A$ and $S(A)=LA^{3/2}$, one has $p=1$,
+$c_X=1/a$, $d=1/(2a)$ (since $\sqrt{a/A}\ge1-(A-a)/(2a)$) and $\kappa=1/(B(H)S(H))$, and
+\eqref{eq:capacity} becomes
+\begin{equation}\label{eq:capacity-harmonic}
+ 3\,\frac{B(H)}{B(a)}\,\frac{S(H)}a<\rho,\qquad\text{that is,}\qquad \frac{3LH^2}{a^{3/2}}<\rho .
+\end{equation}
+Research capacity has to be small relative to the discount rate. The reason is that, at the borderline,
+the only gain from research comes from the fact that each unit of knowledge raises the value of the next one
+(the term $c_X\eta w$) and lowers the capital needed to produce it (the term $d\,\eta w$); limited
+capacity makes concentrated research expensive (the term $\kappa w^2$), and spreading it out lets
+discounting erode the gain.
+
+\section{Examples and numerical checks}\label{sec:examples}
+
+All examples use $\zeta=1$, $\alpha=1/2$, knowledge $a=1$, $\rho=0.04$, $\delta=0.06$, $\theta=2$, and the
+harmonic technology with $B(A)=b\sqrt A$ and $S(A)=0.004A^{3/2}$. Then $r=0.1$, $k_*=25$, $c_*=3.5$, and
+$\Gamma(k_*)=b\sqrt{k_*}/(\rho r)=1250\,b$ exactly. The three examples differ only in $b$. They are
+constructed to show the three cases of Theorem~\ref{thm:cutoff}; they are not calibrated to any economy.
+
+Two programs (Section~\ref{sec:how}) compute the ordinary policy function by integrating the saddle path
+away from the steady state, and $\Gamma(K)$ by the integral \eqref{eq:ratio}. As a second check,
+$\Gamma$ is also computed from the envelope identity $\partial V_o/\partial a=\zeta a^{\zeta-1}Q(0)$, by a
+central finite difference of the ordinary value in $a$. The two computations agree to at least nine
+digits at every stock reported. Appendix~\ref{app:numerics} describes the methods, and
+Appendix~\ref{app:comp} reports how the cutoff varies with research productivity and the curvature of utility.
+
+\paragraph{Example 1: a cutoff above the steady state ($b=0.0006$, $\Gamma(k_*)=3/4$).} Table~\ref{tab:gamma}
+reports $\Gamma$. The cutoff is $K_c=30.942$, about 24 percent above the steady state. From any inherited
+stock at or below $30.942$, including every stock below the steady state, the ordinary plan is the unique
+optimum for small ceilings; from stocks above it, research has positive value, and by
+Proposition~\ref{prop:timing}(b) the knowledge is bought at once. On a time grid, $M$ is indeed decreasing
+while positive for $K_0=35$ and $K_0=50$.
+
+\begin{table}[ht]
+\centering
+\caption{The benefit-cost index $\Gamma(K)$ in Example 1, computed in two ways.}\label{tab:gamma}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$K$ & $\Gamma(K)$ from \eqref{eq:ratio} & $\Gamma(K)$ from $\partial V_o/\partial a$\\
+\midrule
+5  & 0.0855020057 & 0.0855020057\\
+10 & 0.2179049427 & 0.2179049427\\
+20 & 0.5550554508 & 0.5550554509\\
+25 & 0.7500000000 & 0.7500000001\\
+30 & 0.9591426752 & 0.9591426753\\
+35 & 1.1808986897 & 1.1808986899\\
+40 & 1.4140727027 & 1.4140727029\\
+60 & 2.4445351410 & 2.4445351415\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Example 2: a cutoff below the steady state ($b=0.001$, $\Gamma(k_*)=5/4$).} Here $K_c=21.188$,
+about 15 percent below the steady state, and every economy researches. Table~\ref{tab:delay} shows three
+poor economies. In each, the discounted surplus of research is negative at date zero and becomes positive only
+when capital passes $K_c$. The largest surplus is reached when capital is about $23.01$, the same stock for
+all three, as Proposition~\ref{prop:timing}(c) states. Maximizing the function $\Psi$ of the proof
+directly over $k$ gives the purchase stock $23.0132$; the stocks in the table differ from it only by the step of
+the time grid. The economy that starts with capital $2$ buys its
+knowledge about fifteen years later than the economy that starts with capital $10$.
+
+\begin{table}[ht]
+\centering
+\caption{Postponed research in Example 2 ($K_c=21.188$). Dates on a grid of step $0.1$.}\label{tab:delay}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$K_0$ & $\Gamma(K_0)$ & date at which $k(t)>K_c$ & date of the maximum of $M$ & $k$ at that date\\
+\midrule
+2  & 0.0413 & 50.8 & 66.5 & 23.01\\
+5  & 0.1425 & 45.0 & 60.7 & 23.01\\
+10 & 0.3632 & 35.7 & 51.4 & 23.01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Example 3: the borderline ($b=0.0008$, $\Gamma(k_*)=1$).} Here $K_c=k_*=25$. Condition
+\eqref{eq:capacity-harmonic} reads $3\times0.004\,H^2<0.04$, that is $H<\sqrt{10/3}\approx1.826$. By
+Proposition~\ref{prop:capacity}, from every stock at or below $25$ the ordinary plan is the unique optimum for
+every ceiling below $1.826$, which allows knowledge to rise by almost 83 percent. From stocks above $25$, research has
+positive value for small ceilings.
+
+\paragraph{Numerical checks of the theorems.} A second program evaluates explicit plans by quadrature on a
+fine time grid. In Example 1 from $K_0=40$, it draws random plans: research schedules made of one to three
+bumps, some concentrated on short intervals; research capital at or above the least amount needed, sometimes
+with waste; and random smooth changes of the capital path. For every feasible plan, the utility gain $J-V_o$
+is below the right side of \eqref{eq:support} and below the first-order bound $h\sup_t m_h(t)$ of the proof of
+Theorem~\ref{thm:value}. For smooth research pulses, $(J-V_o)/h$ approaches the weighted mean of $M$ over the
+pulse as $h$ falls from $10^{-5}$ to $10^{-7}$. From stocks equal to $K_c$ and $0.5$, $0.98$ and $0.995$ times
+$K_c$, every plan with research tried loses against the ordinary plan, while from $1.005$ and $1.02$ times
+$K_c$ a small pulse at date zero gains. In Example 3, every plan tried with ceilings up to $1.1$ loses from
+stocks $10$, $20$ and $25$, and a pulse gains from $26$. In Example 2 from $K_0=5$, a small pulse at date zero loses, while the same pulse at
+the date at which $M$ is largest, when capital is $23.013$, gains. These are checks of the statements on finite sets of
+plans; the statements themselves rest on the proofs.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Related work.} The model joins three strands. The first is the literature on whether ideas
+produced with accumulable inputs can make growth explode in finite time: Aghion, Jones and Jones
+\cite{ajj} on singularities in idea production, Nordhaus \cite{nordhaus} on tests of an approaching
+singularity, Davidson \cite{davidson} on the conditions for explosive growth, Trammell and Korinek
+\cite{tk} on growth under transformative artificial intelligence, Jones \cite{jones24} on growth against
+existential risk, and Jones and Tonetti \cite{jt} on how weak links slow an explosion. Much of this work
+studies the dynamics of the technology under given allocation rules. Fern\'andez-Villaverde \cite{fv}
+shows that letting households choose saving changes the size of an automation boom; we let the planner
+choose saving and research together, with research using the same capital as goods. The second strand is
+optimal growth with research: Romer \cite{romer}, Aghion and Howitt \cite{ah} and Jones \cite{jones95} study
+decentralized research with its own market structure, and the planner's problem in those models usually
+uses labour, not capital, for research. With rival research capital the cost of research is the marginal
+product of capital, which is what makes the cutoff depend on the capital stock. The closest planner problem we know is that
+of Tsur and Zemel \cite{tz}, in which a planner finances recombinant knowledge creation out of output; they show
+that for each initial stock of knowledge there is a critical capital stock above which the economy takes off
+towards sustained growth and below which knowledge creation stops, a threshold of the kind introduced by Skiba
+\cite{skiba}. In their model a poorer economy that will grow first accumulates capital without research and
+starts research when its capital reaches a level set by its knowledge (their turnpike), which is close in
+spirit to the postponed research of Proposition~\ref{prop:timing}(c). In the stochastic Ramsey model of
+W\"alde \cite{walde}, savings finance both capital accumulation and research, and after each new technology
+research for the next one starts at an endogenously determined date, following a phase of capital
+accumulation. Our cutoff concerns a different, local question, the purchase of the last ideas below a ceiling,
+when research uses capital as an input; it is characterized by a monotone index of the capital stock rather than
+by a comparison of the values of two candidate paths, and it comes with an exact first-order value. Kremer \cite{kremer} is an
+early account of hyperbolic growth with accumulable ideas. The third strand is infinite-horizon optimal
+control: our support inequality is a direct comparison argument in the spirit of sufficiency theorems for
+concave problems \cite{ss}, and the infinite-horizon terminal conditions it uses are of the kind discussed
+by Michel \cite{michel}.
+
+\paragraph{What the paper does not do.} The results are local in the size of the ceiling: for a fixed
+inherited stock they hold for all ceilings below a bound that depends on the stock and the primitives, and the
+bound is not computed except in the borderline case of Proposition~\ref{prop:capacity}. For larger ceilings
+the decision can be different, and we do not compare the research of different stocks under a given finite
+ceiling. Corollary~\ref{cor:near} describes the shares of knowledge bought on sets of dates; it does not say
+that an optimal plan reaches the ceiling at a finite date, and we do not prove that an optimal plan exists
+when $M^*>0$. The borderline case $\Gamma(k_*)=1$ is settled only under the capacity condition
+\eqref{eq:capacity}.
+
+\paragraph{The problem without a ceiling.} Proposition~\ref{prop:escape} shows that knowledge can become
+infinite at a finite date on a feasible plan. Whether the optimal plan without a ceiling does so depends on how
+the objective treats dates after the explosion. With $\theta>1$ utility is negative, so if utility simply
+stops at the explosion date, ending the plan early can raise welfare for reasons that have nothing to do with
+the value of knowledge; if instead a continuation value is assigned after the explosion, that value has to
+be specified and drives the answer. Results about optimal escape in this model therefore describe a
+convention as much as an economy, and we leave them aside. The ceiling problem does not have this
+difficulty: the household lives forever under one criterion, and the comparison is between researching and
+not researching. A reader interested in explosions can read Theorem~\ref{thm:value} as the first step of the
+dynamic programming problem: the value of a little more knowledge, and who is willing to pay for it.
+
+\paragraph{The examples.} The examples are constructed to show the three cases. They are not
+calibrated, and the numbers, such as the cutoff $30.942$ or the purchase stock $23.01$, are properties of the
+examples only. The values of $\Gamma$, $K_c$ and the purchase dates are computed with floating-point
+integration of the saddle path and are not certified by interval arithmetic; the agreement of two different
+computations to nine digits is the evidence for their accuracy.
+
+\section{Conclusion}\label{sec:conclusion}
+
+When research uses the same capital that produces goods, its cost is the marginal product of capital. Near a
+knowledge ceiling this makes the decision to research depend on one number, the cutoff stock at which the
+discounted value of a unit of knowledge equals its cost in forgone output. Economies whose path without
+research never rises above the cutoff do not pay for the last ideas; those that do, pay, and they buy the
+ideas when their capital is above the cutoff, immediately if they are rich and later if they are poor. The
+first-order value of a small ceiling is given by a formula that holds for every research schedule, and
+only the slope of the research technology at zero enters it; research capacity matters only at the
+borderline.
+
+\section{How this work was carried out}\label{sec:how}
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3
+(OpenAI) and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author
+chose the problem, directed the work at each stage, decided which results to pursue and set the standards of
+verification. Under that direction the AI systems were used to derive and check the proofs, to write the
+programs, to run the computations and to draft the text. The author has read the statements of the results
+and followed the overall structure of the proofs, but has not checked every argument line by line. The
+line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments
+separately and corrected them where needed. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+\paragraph{Status of the claims:} Lemmas~\ref{lem:gamma} and~\ref{lem:support}, Theorems~\ref{thm:value}
+and~\ref{thm:cutoff}, Corollary~\ref{cor:near} and Propositions~\ref{prop:escape}, \ref{prop:timing}
+and~\ref{prop:capacity} are proved in the text. The properties of the ordinary saddle path used in
+Section~\ref{sec:ordinary} (existence, monotonicity, a continuously differentiable policy function and the
+ordering of paths) are standard and are taken from the literature. The exact values of $\Gamma(k_*)$ in the
+examples and the capacity bound $H^2<10/3$ are exact. All other numbers in Section~\ref{sec:examples}, in
+particular the cutoffs $30.942$ and $21.188$, the purchase stock $23.01$, the dates in Table~\ref{tab:delay}
+and Table~\ref{tab:comp}, are computed values. That the cutoff falls when the research productivity $B(a)$
+rises, and that $K_c=k_*/\Gamma(k_*)$ when $\theta=\alpha$, are proved in Appendix~\ref{app:comp}.
+
+\paragraph{Limits:} The results hold for ceilings close to inherited knowledge; outside the borderline case
+the range of ceilings is not computed. We do not prove existence of an optimal plan when research is
+valuable, do not identify the date at which the ceiling is reached, and do not study the problem without a
+ceiling, whose answer depends on how welfare after an explosion is counted. The borderline case is
+settled only under a capacity condition. Production is Cobb--Douglas in knowledge and capital, utility is
+isoelastic, and there is no labour or population growth. The examples are constructed and not calibrated, and
+the numerical checks cover finite sets of plans.
+
+\paragraph{Programs and saved outputs:} The programs are written in Python 3.11 with NumPy and SciPy.
+\texttt{code/ceiling.py} computes the ordinary saddle path, $\Gamma$ and the cutoff;
+\texttt{code/examples.py} produces the numbers of the three examples, Table~\ref{tab:gamma} and
+Table~\ref{tab:delay} (\texttt{results/examples.out}); the checks of explicit plans described in
+Section~\ref{sec:examples} are run by \texttt{code/plan\_tests.py}, with output in
+\texttt{results/plan\_tests.out};
+\texttt{code/comparative.py} computes Table~\ref{tab:comp} (\texttt{results/comparative.out}). Each
+program was run twice with identical output. The file \texttt{code/README.md} gives the commands and the run
+times.
+
+\appendix
+
+\section{Facts about the ordinary path}\label{app:ordinary}
+
+The ordinary problem is the one-sector Ramsey model with production $y=a^\zeta k^\alpha$, depreciation
+$\delta$ and isoelastic utility. Section~\ref{sec:ordinary} uses the following facts, which are standard
+\cite{ramsey,cass,acemoglu}.
+\begin{enumerate}
+\item The system \eqref{eq:euler} has a unique interior steady state $(k_*,c_*)$, at which $\lambda=r$.
+\item The linearization at $(k_*,c_*)$ has the matrix
+$\begin{pmatrix}\rho&-1\\ c_*\alpha(\alpha-1)a^\zeta k_*^{\alpha-2}/\theta&0\end{pmatrix}$, whose determinant
+is negative, so the steady state is a saddle with one stable eigenvalue
+$\mu=\tfrac12\bigl(\rho-\sqrt{\rho^2-4c_*\alpha(\alpha-1)a^\zeta k_*^{\alpha-2}/\theta}\bigr)<0$; the stable
+direction has slope $\rho-\mu>0$ in the $(k,c)$ plane.
+\item The stable manifold is the graph of a continuously differentiable, strictly increasing function
+$c=\phi(k)$ defined for all $k>0$ and passing through $(k_*,c_*)$;
+it satisfies the differential equation
+\[
+ \phi'(k)=\frac{\phi(k)\,(\lambda(k)-r)}{\theta\,\bigl(a^\zeta k^\alpha-\delta k-\phi(k)\bigr)},\qquad k\ne k_* .
+\]
+\item Along the stable manifold, $\dot k=a^\zeta k^\alpha-\delta k-\phi(k)$ is positive for $k<k_*$ and
+negative for $k>k_*$, so $k(t)$ is monotone and converges to $k_*$, and $c(t)=\phi(k(t))$ is monotone in the
+same direction. Paths from different initial stocks never cross, by uniqueness of solutions of this
+autonomous scalar equation.
+\end{enumerate}
+Lemma~\ref{lem:support} with $h=0$ then shows that the saddle path is the unique optimal ordinary plan; no
+separate transversality argument is needed, because the lemma compares the saddle path directly with every
+other plan.
+
+\section{Comparative statics of the cutoff}\label{app:comp}
+
+Since $\Gamma(K)$ is proportional to $B(a)$ and nothing else in its definition depends on the research
+technology, a higher marginal productivity of research raises $\Gamma$ at every stock and strictly lowers
+the cutoff $K_c$. The steady-state index $\Gamma(k_*)=B(a)\zeta a^{\zeta-1}k_*^\alpha/(\rho r)$ does not
+depend on the curvature of utility $\theta$, so whether the cutoff lies above or below the steady state does
+not depend on $\theta$; the position of the cutoff does, because $\theta$ shapes the ordinary path away from
+the steady state. Table~\ref{tab:comp} reports computed cutoffs for the parameters of the examples.
+
+\begin{table}[ht]
+\centering
+\caption{The cutoff stock $K_c$ for several research productivities $b$ and curvatures $\theta$
+($a=1$, $\rho=0.04$, $\delta=0.06$, $\alpha=1/2$, $\zeta=1$, $B(A)=b\sqrt A$; $k_*=25$). Computed
+values.}\label{tab:comp}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$b$ & $\Gamma(k_*)$ & $\theta=0.5$ & $\theta=1$ & $\theta=2$ & $\theta=4$\\
+\midrule
+0.0004 & 0.500 & 50.000 & 45.396 & 41.787 & 39.038\\
+0.0006 & 0.750 & 33.333 & 32.030 & 30.942 & 30.081\\
+0.0007 & 0.875 & 28.571 & 28.048 & 27.601 & 27.242\\
+0.0009 & 1.125 & 22.222 & 22.586 & 22.910 & 23.176\\
+0.0010 & 1.250 & 20.000 & 20.624 & 21.188 & 21.657\\
+0.0012 & 1.500 & 16.667 & 17.621 & 18.510 & 19.259\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In these examples a higher curvature moves the cutoff towards the steady state from either side. With
+$\theta=0.5$, equal to the capital share, the cutoffs equal $k_*/\Gamma(k_*)$. This holds in general when
+$\theta=\alpha$: the saddle path then has the linear policy $c=\mu k$ with $\mu=r/\alpha-\delta$, because along
+$c=\mu k$ one has $\dot c/c=\dot k/k=a^\zeta k^{\alpha-1}-r/\alpha=(\lambda-r)/\theta$ and capital converges to
+$k_*$. Hence $e^{-\rho u}q(u)k(u)^\alpha/q(0)=e^{-\rho u}K^\alpha$, the integral \eqref{eq:ratio} equals
+$K^\alpha/\rho$, and $\Gamma(K)=B(a)\zeta K/(\rho\alpha a)=\Gamma(k_*)K/k_*$, so $K_c=k_*/\Gamma(k_*)$.
+
+\section{Numerical methods}\label{app:numerics}
+
+\paragraph{The policy function.} The program starts at $k_*\pm10^{-7}k_*$ on the stable eigenvector and
+integrates the differential equation for $\phi$ of Appendix~\ref{app:ordinary} away from the steady state
+with an explicit Runge--Kutta method of order eight (relative tolerance $10^{-12}$), down to $0.002k_*$ and
+up to $8k_*$.
+
+\paragraph{The index.} For a given $K$ the program integrates $\dot k=a^\zeta k^\alpha-\delta k-\phi(k)$
+together with $\int\lambda$ and the integral \eqref{eq:ratio} up to $T=70/\rho$, and adds the tail beyond
+$T$ in closed form at the steady-state rates; the neglected part is of order $e^{-70}$. The cutoff is the
+root of $\Gamma(K)=1$, found by bisection-type root finding to a tolerance of $10^{-12}$. The second
+computation of $\Gamma$ uses the envelope identity $\partial V_o/\partial a=\zeta a^{\zeta-1}Q(0)$: the ordinary
+value is computed at $a\pm10^{-5}$ with its own policy function and differenced.
+
+\paragraph{Explicit plans.} The ordinary path is tabulated on a grid of step $0.001$ on $[0,40]$ ($[0,100]$
+for Example 2) and on a coarser grid up to $1500$, beyond which the discounted remainder is below $10^{-26}$
+of the total. A plan differs from the ordinary path only on the fine part of the grid, and its utility is
+compared with the ordinary utility on the same grid, so that the error of the quadrature largely cancels in
+the difference. Research pulses have the smooth shape $(h/\ell)\bigl(1-\cos(2\pi(t-\tau)/\ell)\bigr)$ on
+$[\tau,\tau+\ell]$; for such a pulse the limit of $(J-V_o)/h$ is the weighted mean of $M$ with these weights,
+by the argument of the lower bound in Theorem~\ref{thm:value}.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{acemoglu} Acemoglu, D. (2009). \emph{Introduction to Modern Economic Growth}. Princeton University
+Press.
+
+\bibitem{ah} Aghion, P. and Howitt, P. (1992). A model of growth through creative destruction.
+\emph{Econometrica}, 60(2), 323--351.
+\href{https://doi.org/10.2307/2951599}{doi:10.2307/2951599}.
+
+\bibitem{ajj} Aghion, P., Jones, B. F. and Jones, C. I. (2019). Artificial intelligence and economic
+growth. In A. Agrawal, J. Gans and A. Goldfarb (eds.), \emph{The Economics of Artificial Intelligence: An
+Agenda}, 237--282. University of Chicago Press. Earlier version: NBER Working Paper 23928 (2017),
+\href{https://doi.org/10.3386/w23928}{doi:10.3386/w23928}.
+
+\bibitem{cass} Cass, D. (1965). Optimum growth in an aggregative model of capital accumulation.
+\emph{Review of Economic Studies}, 32(3), 233--240.
+\href{https://doi.org/10.2307/2295827}{doi:10.2307/2295827}.
+
+\bibitem{davidson} Davidson, T. (2021). \emph{Could Advanced AI Drive Explosive Economic Growth?} Open
+Philanthropy report, June 2021.
+\url{https://www.openphilanthropy.org/research/could-advanced-ai-drive-explosive-economic-growth/}.
+
+\bibitem{fv} Fern\'andez-Villaverde, J. (2026). Saving for the machines. NBER Working Paper 35964.
+\href{https://doi.org/10.3386/w35964}{doi:10.3386/w35964}.
+
+\bibitem{jones95} Jones, C. I. (1995). R\&D-based models of economic growth. \emph{Journal of Political
+Economy}, 103(4), 759--784.
+\href{https://doi.org/10.1086/262002}{doi:10.1086/262002}.
+
+\bibitem{jones24} Jones, C. I. (2024). The AI dilemma: growth versus existential risk. \emph{American
+Economic Review: Insights}, 6(4), 575--590.
+\href{https://doi.org/10.1257/aeri.20230570}{doi:10.1257/aeri.20230570}.
+
+\bibitem{jt} Jones, C. I. and Tonetti, C. (2026). Past automation and future AI: how weak links tame the
+growth explosion. NBER Working Paper 36050.
+\href{https://doi.org/10.3386/w36050}{doi:10.3386/w36050}.
+
+\bibitem{kremer} Kremer, M. (1993). Population growth and technological change: one million B.C. to 1990.
+\emph{Quarterly Journal of Economics}, 108(3), 681--716.
+\href{https://doi.org/10.2307/2118405}{doi:10.2307/2118405}.
+
+\bibitem{michel} Michel, P. (1982). On the transversality condition in infinite horizon optimal problems.
+\emph{Econometrica}, 50(4), 975--985.
+\href{https://doi.org/10.2307/1912772}{doi:10.2307/1912772}.
+
+\bibitem{nordhaus} Nordhaus, W. D. (2021). Are we approaching an economic singularity? Information
+technology and the future of economic growth. \emph{American Economic Journal: Macroeconomics}, 13(1),
+299--332.
+\href{https://doi.org/10.1257/mac.20170105}{doi:10.1257/mac.20170105}.
+
+\bibitem{ramsey} Ramsey, F. P. (1928). A mathematical theory of saving. \emph{Economic Journal}, 38(152),
+543--559.
+\href{https://doi.org/10.2307/2224098}{doi:10.2307/2224098}.
+
+\bibitem{romer} Romer, P. M. (1990). Endogenous technological change. \emph{Journal of Political Economy},
+98(5, Part 2), S71--S102.
+\href{https://doi.org/10.1086/261725}{doi:10.1086/261725}.
+
+\bibitem{ss} Seierstad, A. and Syds\ae ter, K. (1987). \emph{Optimal Control Theory with Economic
+Applications}. North-Holland, Amsterdam.
+
+\bibitem{skiba} Skiba, A. K. (1978). Optimal growth with a convex-concave production function.
+\emph{Econometrica}, 46(3), 527--539.
+\href{https://doi.org/10.2307/1914229}{doi:10.2307/1914229}.
+
+\bibitem{tk} Trammell, P. and Korinek, A. (2023). Economic growth under transformative AI. NBER Working
+Paper 31815.
+\href{https://doi.org/10.3386/w31815}{doi:10.3386/w31815}.
+
+\bibitem{tz} Tsur, Y. and Zemel, A. (2007). Towards endogenous recombinant growth. \emph{Journal of Economic
+Dynamics and Control}, 31(11), 3459--3477.
+\href{https://doi.org/10.1016/j.jedc.2006.12.002}{doi:10.1016/j.jedc.2006.12.002}.
+
+\bibitem{walde} W\"alde, K. (1999). A Poisson-Ramsey growth model: creative destruction, endogenous cycles and
+growth. Technical Report 1999/32, Sonderforschungsbereich 475, Technische Universit\"at Dortmund.
+\url{https://www.econstor.eu/bitstream/10419/77338/2/1999-32.pdf}.
+
+\end{thebibliography}
+
+\end{document}

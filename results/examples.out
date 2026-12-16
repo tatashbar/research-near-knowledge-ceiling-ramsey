@@ -1,0 +1,40 @@
+Common parameters: a=1, rho=0.04, delta=0.06, theta=2, alpha=1/2, zeta=1, B(A)=b*sqrt(A), S(A)=0.004*A^1.5
+exact: r=1/10, k*=25, sqrt(k*)=5, c*=7/2
+exact: b=3/5000 (0.0006): Gamma(k*) = 3/4
+exact: b=1/1000 (0.001): Gamma(k*) = 5/4
+exact: b=1/1250 (0.0008): Gamma(k*) = 1
+
+Example 1 (b = 0.0006)
+  k* = 25.0000000000, Gamma(k*) numerical = 0.750000000001
+  K       Gamma(path)       Gamma(value FD)
+    5.00  0.0855020057  0.0855020057
+   10.00  0.2179049427  0.2179049427
+   20.00  0.5550554508  0.5550554509
+   25.00  0.7500000000  0.7500000001
+   30.00  0.9591426752  0.9591426753
+   35.00  1.1808986897  1.1808986899
+   40.00  1.4140727027  1.4140727029
+   60.00  2.4445351410  2.4445351415
+  cutoff K_c = 30.94205278   (Gamma by FD at K_c: 1.0000000001)
+  K_c / k* = 1.237682
+  K0=35.0: M(0)=1.396597e+00, argmax t=0.00, M decreasing while positive: True, last grid date with M>0: 11.5
+  K0=50.0: M(0)=3.840162e+00, argmax t=0.00, M decreasing while positive: True, last grid date with M>0: 31.0
+  condition delta - lambda + (1-alpha)|k'|/k < 0 holds on (k*, 48.587) of the grid up to 8k*
+
+Example 2 (b = 0.001)
+  Gamma(k*) numerical = 1.250000000001
+  cutoff K_c = 21.18842540   (Gamma by FD at K_c: 1.0000000001), K_c/k* = 0.847537
+  K0=2.0: Gamma(K0)=0.041300, M(0)=-4.8834e+02, first grid date with k(t)>K_c: 50.80, argmax of M on the grid: t=66.50 (k=23.0146), max M=7.738734e-02
+  K0=5.0: Gamma(K0)=0.142503, M(0)=-9.9716e+01, first grid date with k(t)>K_c: 45.00, argmax of M on the grid: t=60.70 (k=23.0144), max M=9.758586e-02
+  K0=10.0: Gamma(K0)=0.363175, M(0)=-2.3835e+01, first grid date with k(t)>K_c: 35.70, argmax of M on the grid: t=51.40 (k=23.0127), max M=1.414466e-01
+  purchase stock k_hat (maximizer of M along any path from K0 < k_hat) = 23.013186
+
+Example 3 (b = 0.0008, borderline)
+  Gamma(k*) numerical = 1.000000000001
+  capacity test 3 L H^2 / a < rho holds exactly for H^2 < 10/3 (H < 1.825742)
+  local test 2 S(a)(1/a + B'(a)/B(a)) = 3/250 < rho = 1/25: True
+  H=1.2: 2 (B(H)/B(a)) S(H) (1/a + d_H) = 0.017280  < rho: True
+  H=1.5: 2 (B(H)/B(a)) S(H) (1/a + d_H) = 0.027000  < rho: True
+  H=1.8: 2 (B(H)/B(a)) S(H) (1/a + d_H) = 0.038880  < rho: True
+  H=1.82: 2 (B(H)/B(a)) S(H) (1/a + d_H) = 0.039749  < rho: True
+  H=1.83: 2 (B(H)/B(a)) S(H) (1/a + d_H) = 0.040187  < rho: False

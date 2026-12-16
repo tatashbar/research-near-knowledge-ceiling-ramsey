@@ -1,0 +1,17 @@
+Example 1: b=0.0006, k*=25.000000, K_c=30.942053  (seed 1)
+  K0=40: M(0)=2.550068e+00, max M=2.550068e+00 at t=0.000
+  random plans: 100 feasible; J-V_o > support bound: 0; J-V_o > first-order bound: 0; max (J-V_o - support bound) = -2.308e-04
+  pulse tau=0.0, ell=1.0: weighted mean of M = 2.435875e+00; (J-V_o)/h at h=1e-5,1e-6,1e-7: 2.409114e+00, 2.433210e+00, 2.435608e+00
+  pulse tau=5.0, ell=1.0: weighted mean of M = 1.466357e+00; (J-V_o)/h at h=1e-5,1e-6,1e-7: 1.441002e+00, 1.463833e+00, 1.466105e+00
+  pulse tau=0.0, ell=0.1: weighted mean of M = 2.538477e+00; (J-V_o)/h at h=1e-5,1e-6,1e-7: 2.258101e+00, 2.511665e+00, 2.535807e+00
+  K0=30.3232 (K0/K_c=0.9800): 76 plans with research, max(J - V_o) = -3.769e-06 (all lose)
+  K0=30.7873 (K0/K_c=0.9950): 79 plans with research, max(J - V_o) = -1.777e-06 (all lose)
+  K0=30.9421 (K0/K_c=1.0000): 77 plans with research, max(J - V_o) = -1.132e-06 (all lose)
+  K0=15.0000 (K0/K_c=0.4848): 73 plans with research, max(J - V_o) = -7.916e-05 (all lose)
+  K0=31.0968 (K0/K_c=1.0050): M(0)=6.3645e-02; pulse at t=0, h=1e-6: J - V_o = 3.1106e-08 (gain)
+  K0=31.5609 (K0/K_c=1.0200): M(0)=2.4894e-01; pulse at t=0, h=1e-6: J - V_o = 2.1589e-07 (gain)
+Example 2: b=0.001, K_c=21.188425; K0=5: M(0)=-9.9716e+01, argmax M at t=60.686 (k=23.0132); pulse at 0: J-V_o=-9.4059e-05; pulse at argmax: J-V_o=9.6855e-08
+Example 3: K0=10.0: 72 feasible plans with research and caps up to 1.1, max(J - V_o) = -3.738e-04 (all lose)
+Example 3: K0=20.0: 69 feasible plans with research and caps up to 1.1, max(J - V_o) = -5.083e-04 (all lose)
+Example 3: K0=25.0: 69 feasible plans with research and caps up to 1.1, max(J - V_o) = -2.918e-04 (all lose)
+Example 3: K0=26 > k*: pulse at t=0, h=1e-6: J - V_o = 4.9375e-07 (gain)
